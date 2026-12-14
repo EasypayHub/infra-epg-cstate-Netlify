@@ -165,6 +165,7 @@ params:
       link: https://www.easypay-group.com/
     - name: API
       category: Cloud - Azure
+      link: https://api.easypay-group.com/
     - name: Support site
       link: https://support.easypay-group.com
       category: Cloud - Other
