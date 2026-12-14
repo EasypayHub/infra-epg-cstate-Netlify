@@ -16,7 +16,7 @@
       {{ partial "index/noscript" . }}
 
       <!-- "All systems operational" (or not) banner -->
-      {{ partial "index/summary" . }}
+      {{ partial "index/summary" . */}}
 
       <!-- Announcement box (title and short summary) -->
       {{ partial "index/announcements" . }}
@@ -25,7 +25,7 @@
       {{ partial "index/autorefresh" . }}
 
       <!-- Individual component info -->
-      {{ partial "index/components" . }}
+      {{ partial "index/components" . */}}
 
       {{ if .Site.Params.enableCustomHTML }}
         {{ partial "custom/homepage-summary" . }}
