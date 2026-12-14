@@ -178,8 +178,11 @@ params:
   #
   # dateFormat Default: "January 2, 2006 at 3:04 PM"
   # shortDateFormat Default: "15:04 — Jan 2"
-  dateFormat: January 2, 2006 at 3:04 PM EST
-  shortDateFormat: 15:04 EST — Jan 2
+  timeZone: Europe/Brussels
+  dateFormat: 02/01/2006 at 15:04 MST
+  #dateFormat: January 2, 2006 at 3:04 PM EST
+  #shortDateFormat: 15:04 EST — Jan 2
+  shortDateFormat: 02/01 - 15:04 MST
 
   # Should relative time (x min ago) be used?
   #
