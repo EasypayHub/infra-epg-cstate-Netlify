@@ -1,3 +1,4 @@
+
 {{ partial "meta" . }}
 
 {{ $incidents := where .Site.RegularPages "Params.section" "issue" }}
@@ -15,17 +16,17 @@
       <!-- Enable JavaScript banner -->
       {{ partial "index/noscript" . }}
 
-      <!-- "All systems operational" (or not) banner -->
-      {{ partial "index/summary" . */}}
+      <!-- General status banner - DISABLED -->
+      {{/* partial "index/summary" . */}}
 
-      <!-- Announcement box (title and short summary) -->
+      <!-- Announcement box -->
       {{ partial "index/announcements" . }}
 
-      <!-- Auto refresh -->
-      {{ partial "index/autorefresh" . }}
+      <!-- Auto refresh - DISABLED -->
+      {{/* partial "index/autorefresh" . */}}
 
-      <!-- Individual component info -->
-      {{ partial "index/components" . */}}
+      <!-- Individual component info - DISABLED -->
+      {{/* partial "index/components" . */}}
 
       {{ if .Site.Params.enableCustomHTML }}
         {{ partial "custom/homepage-summary" . }}
