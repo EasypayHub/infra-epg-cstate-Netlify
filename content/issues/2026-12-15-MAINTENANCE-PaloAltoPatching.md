@@ -1,7 +1,7 @@
 ---
 title: Maintenance Announcement 15/12/2026
 date: 2026-12-15 20:00:00 
-informational: false
+informational: true
 pin: false
 resolved: true
 section: issue
