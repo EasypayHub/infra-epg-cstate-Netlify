@@ -1,0 +1,66 @@
+backend:
+  name: github
+  repo: EasypayHub/infra-epg-cstate-Netlify
+  branch: main
+
+media_folder: "static/images/uploads"
+public_folder: "/images/uploads"
+
+locale: "en"
+
+collections:
+  - name: "issues"
+    label: "Incidents"
+    label_singular: "Incident"
+    folder: "content/issues"
+    create: true
+    delete: false
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: "md"
+    format: "yaml-frontmatter"
+
+    fields:
+      - label: "Title"
+        name: "title"
+        widget: "string"
+
+      - label: "Start date"
+        name: "date"
+        widget: "datetime"
+
+      - label: "Resolved"
+        name: "resolved"
+        widget: "boolean"
+        default: false
+
+      - label: "Resolved date"
+        name: "resolvedWhen"
+        widget: "datetime"
+        required: false
+
+      - label: "Severity"
+        name: "severity"
+        widget: "select"
+        options:
+          - { label: "Notice", value: "notice" }
+          - { label: "Disrupted", value: "disrupted" }
+          - { label: "Down", value: "down" }
+        default: "notice"
+
+      - label: "Affected systems"
+        name: "affected"
+        widget: "list"
+
+      - label: "Pinned"
+        name: "pinned"
+        widget: "boolean"
+        default: false
+
+      - label: "Section"
+        name: "section"
+        widget: "hidden"
+        default: "issue"
+
+      - label: "Description"
+        name: "body"
+        widget: "markdown"
