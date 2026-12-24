@@ -30,3 +30,11 @@
   translation: "Archived"
 - id: startsAt
   translation: "Starts"
+- id: copyRssLink
+  translation: "Copy RSS link"
+- id: rssManualCopy
+  translation: "Copy the RSS feed address:"
+- id: rssCopied
+  translation: "Link copied."
+- id: rssCopyFailed
+  translation: "Could not copy the link. Copy this address manually:"

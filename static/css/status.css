@@ -111,8 +111,9 @@
 
 .status-tabs {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 18px;
+  gap: 8px 18px;
   margin: 16px 0 20px;
 }
 
@@ -139,17 +140,53 @@
   content: "";
 }
 
-.status-page .status-rss {
+.status-rss-controls {
   display: flex;
+  align-items: center;
+  gap: 12px;
   margin-left: auto;
-  padding: 4px;
-  border: 0;
-  color: #68799d;
 }
 
-.status-rss svg {
+.status-rss-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: #68799d;
+  font: inherit;
+  font-size: 13px;
+}
+
+.status-rss-copy {
+  cursor: pointer;
+}
+
+.status-rss-copy[hidden] {
+  display: none;
+}
+
+.status-rss-copy svg {
   width: 16px;
   height: 16px;
+}
+
+.rss-feedback {
+  margin: -12px 0 20px;
+  color: #52617d;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.rss-manual {
+  color: #52617d;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.rss-feedback:empty {
+  display: none;
 }
 
 .status-page h2 {
@@ -255,6 +292,7 @@
 }
 
 .status-page a:focus-visible,
+.status-page button:focus-visible,
 .site-footer a:focus-visible {
   outline: 2px solid #3c35ac;
   outline-offset: 3px;

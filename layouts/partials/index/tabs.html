@@ -5,7 +5,15 @@
       <a class="status-tab{{ if eq $.RelPermalink .RelPermalink }} status-tab--current{{ end }}" href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>{{ T "incidentHistory" }}</a>
     {{ end }}
     {{ with .Site.Home.OutputFormats.Get "rss" }}
-      <a class="status-rss" href="{{ .RelPermalink }}" aria-label="{{ T "rss" }}" title="{{ T "rss" }}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="19" r="1" fill="currentColor"></circle><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"></path></svg></a>
+      <span class="status-rss-controls">
+        <button class="status-rss-copy" type="button" hidden data-rss-url="{{ .RelPermalink }}" data-copy-success="{{ T "rssCopied" }}" data-copy-failure="{{ T "rssCopyFailed" }}">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="19" r="1" fill="currentColor"></circle><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"></path></svg>
+          {{ T "copyRssLink" }}
+        </button>
+        <noscript><span class="rss-manual">{{ T "rssManualCopy" }} {{ .Permalink }}</span></noscript>
+      </span>
+      <script src="{{ "js/rss-copy.js" | relURL }}" defer></script>
     {{ end }}
   {{ end }}
 </nav>
+<p class="rss-feedback" role="status" aria-live="polite"></p>
