@@ -1,0 +1,15 @@
+{{ $seconds := sub (time .Params.resolvedWhen).Unix .Date.Unix }}
+{{ $duration := "" }}
+{{ if lt $seconds 0 }}
+  {{ warnf "Resolution time is before the start time for %s" .RelPermalink }}
+{{ else if lt $seconds 60 }}
+  {{ $duration = printf "%s %s" (T "resolved") (T "inUnderAMinute") }}
+{{ else }}
+  {{ $minutes := div $seconds 60 }}
+  {{ if ge $minutes 60 }}
+    {{ $duration = printf "%s %dh %dm" (T "resolvedAfter") (div $minutes 60) (mod $minutes 60) }}
+  {{ else }}
+    {{ $duration = printf "%s %dm" (T "resolvedAfter") $minutes }}
+  {{ end }}
+{{ end }}
+{{ return $duration }}

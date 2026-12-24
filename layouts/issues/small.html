@@ -1,17 +1,7 @@
-{{ $severity := .Params.severity | default "notice" }}
-{{ if not (in (slice "notice" "disrupted" "down") $severity) }}
-  {{ $severity = "notice" }}
-{{ end }}
 <a href="{{ .RelPermalink }}" class="intervention-card no-underline">
   <div class="intervention-card__heading">
     <h3>{{ .Title }}</h3>
-    {{ if .Params.resolved }}
-      <span class="status-badge status-badge--resolved">{{ T "resolved" }}</span>
-    {{ else if .Params.legacyArchive }}
-      <span class="status-badge status-badge--resolved">{{ T "archivedStatus" }}</span>
-    {{ else }}
-      <span class="status-badge status-badge--{{ $severity }}">{{ if .Date.After now }}{{ T "scheduledStatus" }}{{ else }}{{ T "activeStatus" }}{{ end }}</span>
-    {{ end }}
+    {{ partial "interventions/status-badge" . }}
   </div>
   {{ with .Summary }}<p>{{ . | plainify | truncate 200 }}</p>{{ end }}
   {{ if or .Params.resolved .Params.legacyArchive }}
@@ -20,9 +10,8 @@
   {{ if and (not .Params.resolved) (not .Params.legacyArchive) (.Date.After now) }}
     <p class="intervention-card__date">{{ T "startsAt" }}: {{ .Date.Format .Site.Params.dateFormat }}</p>
   {{ else if and .Params.resolved .Params.resolvedWhen (not .Params.informational) }}
-    {{ $seconds := sub (time .Params.resolvedWhen).Unix .Date.Unix }}
-    {{ if ge $seconds 0 }}
-      <p class="intervention-card__date">{{ if lt $seconds 60 }}{{ T "resolved" }} {{ T "inUnderAMinute" }}{{ else }}{{ T "resolvedAfter" }} {{ $minutes := div $seconds 60 }}{{ if ge $minutes 60 }}{{ div $minutes 60 }}h {{ end }}{{ mod $minutes 60 }}m{{ end }}</p>
+    {{ with partial "interventions/duration" . }}
+      <p class="intervention-card__date">{{ . }}</p>
     {{ end }}
   {{ end }}
 </a>

@@ -1,0 +1,11 @@
+{{ $severity := .Params.severity | default "notice" }}
+{{ if not (in (slice "notice" "disrupted" "down") $severity) }}
+  {{ $severity = "notice" }}
+{{ end }}
+{{ if .Params.resolved }}
+  <span class="status-badge status-badge--resolved">{{ T "resolved" }}</span>
+{{ else if .Params.legacyArchive }}
+  <span class="status-badge status-badge--resolved">{{ T "archivedStatus" }}</span>
+{{ else }}
+  <span class="status-badge status-badge--{{ $severity }}">{{ if .Date.After now }}{{ T "scheduledStatus" }}{{ else }}{{ T "activeStatus" }}{{ end }}</span>
+{{ end }}

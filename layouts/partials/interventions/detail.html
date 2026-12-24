@@ -1,0 +1,56 @@
+{{ partial "meta" . }}
+<body class="status-page status-issue">
+  {{ partial "header" . }}
+  <main class="status-content">
+    <a class="issue-back" href="{{ .Site.Home.RelPermalink }}#incidents">← {{ T "backToIncidents" }}</a>
+    <article class="issue-detail">
+      <div class="issue-detail__heading">
+        <h1>{{ .Title }}</h1>
+        {{ partial "interventions/status-badge" . }}
+      </div>
+      <dl class="issue-detail__meta">
+        <div>
+          <dt>{{ T "startTime" }}</dt>
+          <dd><time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format .Site.Params.dateFormat }}</time></dd>
+        </div>
+        {{ if and .Params.resolved .Params.resolvedWhen }}
+          {{ $resolvedAt := time .Params.resolvedWhen }}
+          <div>
+            <dt>{{ T "resolutionTime" }}</dt>
+            <dd><time datetime="{{ $resolvedAt.Format "2006-01-02T15:04:05Z07:00" }}">{{ $resolvedAt.Format .Site.Params.dateFormat }}</time></dd>
+          </div>
+        {{ end }}
+      </dl>
+      {{ if and .Params.resolved (not .Params.informational) }}
+        {{ if .Params.resolvedWhen }}
+          {{ with partial "interventions/duration" . }}
+            <p class="issue-detail__duration">{{ . }}</p>
+          {{ end }}
+        {{ else }}
+          <p class="issue-detail__duration">{{ T "missingResolutionTime" }}</p>
+        {{ end }}
+      {{ end }}
+      {{ with .Params.affected }}
+        {{ $affected := . }}
+        {{ if not (reflect.IsSlice $affected) }}
+          {{ $affected = slice $affected }}
+        {{ end }}
+        <div class="issue-detail__systems">
+          <strong>{{ T "affectedSystems" }}</strong>
+          <div>
+            {{ range $affected }}
+              <a href="{{ printf "/affected/%s/" (. | urlize) | relURL }}">{{ . }}</a>
+            {{ end }}
+          </div>
+        </div>
+      {{ end }}
+      <div class="issue-detail__content">{{ .Content }}</div>
+    </article>
+    {{ if .Site.Params.enableLastMod }}
+      <p class="issue-detail__updated">{{ T "lastChecked" }}: {{ .Lastmod.UTC.Format .Site.Params.dateFormat }}</p>
+    {{ end }}
+  </main>
+  {{ partial "js" . }}
+  {{ partial "footer" . }}
+</body>
+</html>

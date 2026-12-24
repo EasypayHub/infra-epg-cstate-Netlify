@@ -30,6 +30,16 @@
   translation: "Archived"
 - id: startsAt
   translation: "Starts"
+- id: backToIncidents
+  translation: "Back to incidents"
+- id: startTime
+  translation: "Start"
+- id: resolutionTime
+  translation: "Resolved"
+- id: missingResolutionTime
+  translation: "Resolution time not provided."
+- id: affectedSystems
+  translation: "Affected systems"
 - id: copyRssLink
   translation: "Copy RSS link"
 - id: rssManualCopy
