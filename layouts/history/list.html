@@ -1,0 +1,41 @@
+{{ partial "meta" . }}
+
+{{ $incidents := where .Site.RegularPages "Params.section" "issue" }}
+{{ $resolved := where $incidents "Params.resolved" true }}
+{{ $legacy := where $incidents "Params.legacyArchive" true }}
+{{ $history := union $resolved $legacy }}
+
+<body class="default list">
+  <header>
+    <div class="contain">
+      <a href="{{ .Site.BaseURL }}">← {{ T "goBack" }} <em>{{ .Site.Title }}</em></a>
+      <div class="padding"></div>
+      <h1 class="clean">{{ .Title }}</h1>
+      <small class="faded">{{ len $history }} {{ T "entries" }}, {{ T "newestToOldest" }}</small>
+      <div class="padding"></div>
+      <hr class="clean">
+    </div>
+  </header>
+
+  <div class="contain contain--more" id="history">
+    {{ if not $history }}
+      <h3>{{ T "noResolvedInterventions" }}</h3>
+    {{ else }}
+      {{ range $history.GroupByDate "2006" }}
+        <p class="center archive__head" id="archive-{{ .Key }}">
+          <a href="#archive-{{ .Key }}" class="no-underline">
+            <strong>{{ .Key }}</strong>
+            <span class="faded">({{ len .Pages }})</span>
+          </a>
+        </p>
+        {{ range .Pages }}
+          {{ .Render "small" }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    <div class="padding"></div>
+  </div>
+
+  {{ partial "js" . }}
+  {{ partial "footer" . }}
+</body>

@@ -16,16 +16,12 @@
       <!-- Enable JavaScript banner -->
       {{ partial "index/noscript" . }}
 
-      <!-- General status banner - DISABLED -->
-      {{/* partial "index/summary" . */}}
-
-      <!-- Announcement box -->
-      {{ partial "index/announcements" . }}
+      {{ partial "index/summary" . }}
 
       <!-- Auto refresh - DISABLED -->
       {{/* partial "index/autorefresh" . */}}
 
-      <!-- Individual component info - DISABLED -->
+      <!-- Component statuses stay disabled until issue affected values match configured systems. -->
       {{/* partial "index/components" . */}}
 
       {{ if .Site.Params.enableCustomHTML }}
@@ -37,19 +33,18 @@
   <!-- Custom tabs -->
   {{ partial "index/tabs" . }}
 
-  <!-- All incidents + pagination -->
-  {{ if not .Site.Params.disableIncidentHistory }}
-    <div class="contain contain--more" id="incidents">
-      {{ if eq .Site.Params.incidentHistoryFormat "yearly" }}
-        {{ partial "index/incidents-yearly" . }}
-      {{ else if eq .Site.Params.incidentHistoryFormat "monthly" }}
-        {{ partial "index/incidents-monthly" . }}
-      {{ else }}
-        {{ partial "index/incidents" . }}
+  <div class="contain contain--more" id="incidents">
+    <h2 class="center">{{ T "activeInterventions" }}</h2>
+    <hr class="clean">
+    {{ if not $active }}
+      <p class="center">{{ T "noActiveInterventions" }}</p>
+    {{ else }}
+      {{ range sort $active "Date" "desc" }}
+        {{ .Render "small" }}
       {{ end }}
-      <div class="padding"></div>
-    </div>
-  {{ end }}
+    {{ end }}
+    <div class="padding"></div>
+  </div>
 
   {{ partial "js" . }}
   {{ partial "footer" . }}

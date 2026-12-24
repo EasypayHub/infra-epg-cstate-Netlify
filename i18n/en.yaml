@@ -1,2 +1,8 @@
 - id: incidentHistory
   translation: "History"
+- id: activeInterventions
+  translation: "Current interventions"
+- id: noActiveInterventions
+  translation: "There are no active interventions."
+- id: noResolvedInterventions
+  translation: "There are no resolved interventions in the history yet."
