@@ -1,6 +1,12 @@
 <header class="site-header">
   <div class="status-container">
-    <a class="site-brand" href="{{ .Site.Home.RelPermalink }}">{{ .Site.Params.organizationName }}</a>
+    <a class="site-brand{{ if .Site.Params.useLogo }} site-brand--logo{{ end }}" href="{{ .Site.Home.RelPermalink }}">
+      {{ if .Site.Params.useLogo }}
+        <img src="{{ .Site.Params.logo | relURL }}" alt="{{ .Site.Params.organizationName }}">
+      {{ else }}
+        {{ .Site.Params.organizationName }}
+      {{ end }}
+    </a>
     <a class="site-header-link" href="{{ .Site.Home.RelPermalink }}">{{ T "systemStatus" }}</a>
   </div>
 </header>
