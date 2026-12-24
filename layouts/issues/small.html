@@ -3,7 +3,7 @@
     <h3>{{ .Title }}</h3>
     {{ partial "interventions/status-badge" . }}
   </div>
-  {{ with .Summary }}<p>{{ . | plainify | truncate 200 }}</p>{{ end }}
+  {{ with .Summary }}<p>{{ . | plainify | htmlUnescape | truncate 200 }}</p>{{ end }}
   {{ if or .Params.resolved .Params.legacyArchive }}
     <p class="intervention-card__date">{{ .Date.Format .Site.Params.dateFormat }}</p>
   {{ end }}
