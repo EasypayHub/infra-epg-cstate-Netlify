@@ -1,0 +1,30 @@
+{{ if or .IsHome (eq .Section "history") }}
+<footer class="site-footer">
+  <div class="status-container">
+    <span>&copy; {{ now.Year }} {{ .Site.Params.organizationName }}</span>
+    <span>{{ T "poweredBy" }} <a href="https://github.com/cstate/cstate">cState</a></span>
+  </div>
+</footer>
+{{ else }}
+<div class="footer">
+  <div class="contain">
+    <p><strong class="bold">&copy; {{ .Site.Title }}, {{ now.Year }}</strong>
+      &nbsp; • &nbsp; <a href="#">{{ T "backToTop" }}</a>
+    </p>
+    <p>{{ .Site.Params.description | markdownify }}</p>
+    <small class="footer__copyright faded">{{ T "poweredBy" }} <a href="https://github.com/cstate/cstate"><b>cState</b></a></small>
+    {{ if not .Site.Params.disableIncidentHistory }}
+      <hr>
+      <p class="hinted"><small>
+        ⚡ {{ T "rss" }} —
+        {{ with $.Site.Home.OutputFormats.Get "rss" }}
+          <a href="{{ .Permalink }}" class="no-underline">{{ T "toAllUpdates" }}</a>
+        {{ end }}
+        {{ with .OutputFormats.Get "rss" }}
+          {{ T "or" }} <a href="{{ .Permalink }}" class="no-underline">{{ T "onlyThisFeed" }} ({{ $.Title }})</a>
+        {{ end }}
+      </small></p>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

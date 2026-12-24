@@ -1,0 +1,261 @@
+.status-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f3f6fb;
+  color: #202b49;
+}
+
+.status-container,
+.status-content {
+  width: min(100% - 32px, 960px);
+  margin: 0 auto;
+}
+
+.site-header .status-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0 24px;
+  border-bottom: 1px solid #d8dce2;
+}
+
+.site-header a,
+.site-footer a {
+  border: 0;
+  text-decoration: none;
+}
+
+.site-header .site-brand {
+  color: #26375d;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.site-header .site-header-link {
+  color: #647397;
+  font-size: 13px;
+}
+
+.status-content {
+  flex: 1;
+}
+
+.page-intro {
+  margin: 28px 0 16px;
+}
+
+.status-page .page-intro h1 {
+  margin: 0 0 5px;
+  color: #202b49;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.page-intro p {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.status-summary {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 84px;
+  padding: 16px 19px;
+  border-radius: 12px;
+}
+
+.status-summary svg {
+  flex: 0 0 27px;
+  width: 27px;
+  height: 27px;
+}
+
+.status-summary strong {
+  display: block;
+  font-size: 18px;
+}
+
+.status-summary p {
+  margin: 3px 0 0;
+  color: #52617d;
+  font-size: 14px;
+}
+
+.status-summary--ok { background: #e6f7e9; color: #008440; }
+.status-summary--notice { background: #e9eefc; color: #3835a9; }
+.status-summary--disrupted { background: #fff5d8; color: #a95800; }
+.status-summary--down { background: #fbe7ea; color: #c9002b; }
+
+.status-tabs {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 16px 0 20px;
+}
+
+.status-page .status-tab {
+  position: relative;
+  padding: 3px 0 12px;
+  border: 0;
+  color: #68799d;
+}
+
+.status-page .status-tab--current {
+  color: #151515;
+  font-weight: 600;
+}
+
+.status-tab--current::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: #3c35ac;
+  content: "";
+}
+
+.status-page .status-rss {
+  display: flex;
+  margin-left: auto;
+  padding: 4px;
+  border: 0;
+  color: #68799d;
+}
+
+.status-rss svg {
+  width: 16px;
+  height: 16px;
+}
+
+.status-page h2 {
+  margin: 0 0 16px;
+  color: #202b49;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.empty-state,
+.intervention-card {
+  border: 1px solid #dfe4ec;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.empty-state {
+  display: flex;
+  min-height: 108px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  color: #151515;
+  text-align: center;
+}
+
+.empty-state svg {
+  width: 22px;
+  height: 22px;
+  color: #8698ba;
+}
+
+.status-page .intervention-card,
+.intervention-card {
+  display: block;
+  margin-bottom: 12px;
+  padding: 16px;
+  color: #171717;
+}
+
+.intervention-card:hover {
+  border-color: #9daac1;
+}
+
+.intervention-card__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.intervention-card h3 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.intervention-card p {
+  margin: 4px 0 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.intervention-card .intervention-card__date {
+  color: #52617d;
+  font-size: 13px;
+}
+
+.status-badge {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.status-badge--notice { background: #e9e9ff; color: #4034ca; }
+.status-badge--disrupted { background: #ffe3d7; color: #a43d00; }
+.status-badge--down { background: #ffdde4; color: #c9002b; }
+.status-badge--resolved { background: #e6f7e9; color: #00773a; }
+
+.history-year {
+  margin: 20px 0 10px;
+  color: #52617d;
+  font-size: 16px;
+}
+
+.site-footer .status-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  padding: 24px 0 14px;
+  border-top: 1px solid #d8dce2;
+  color: #666;
+  font-size: 14px;
+}
+
+.site-footer a {
+  color: inherit;
+}
+
+.status-page a:focus-visible,
+.site-footer a:focus-visible {
+  outline: 2px solid #3c35ac;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .site-header .status-container {
+    padding-bottom: 18px;
+  }
+
+  .site-header .site-brand {
+    font-size: 17px;
+  }
+
+  .status-summary {
+    align-items: flex-start;
+  }
+
+  .site-footer .status-container {
+    flex-wrap: wrap;
+  }
+}

@@ -119,6 +119,9 @@ enableGitInfo: true
 ############################################################
 
 params:
+  enableCustomHTML: true
+  organizationName: EASYPAY GROUP
+
   # Before setting up your systems, you need
   # to first define at least one category.
   #
@@ -275,7 +278,7 @@ params:
   #
   # Default: `false`
   # BOOLEAN; `true`, `false`
-  useLogo: true
+  useLogo: false
 
   # Where is the logo located, if one is
   # present at all?

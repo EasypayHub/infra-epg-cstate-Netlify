@@ -1,52 +1,32 @@
-
 {{ partial "meta" . }}
-
 {{ $incidents := where .Site.RegularPages "Params.section" "issue" }}
-{{ $active := where $incidents "Params.resolved" "=" false }}
+{{ $active := where $incidents "Params.resolved" false }}
 
-{{ $isNotice := where $active "Params.severity" "=" "notice" }}
-{{ $isDisrupted := where $active "Params.severity" "=" "disrupted" }}
-{{ $isDown := where $active "Params.severity" "=" "down" }}
-
-  <body class="status-homepage status-{{ if $isDown }}down{{ else }}{{ if $isDisrupted}}disrupted{{ else }}{{ if $isNotice }}notice{{ else }}ok{{ end }}{{ end }}{{ end }} {{ if not .Site.Params.alwaysKeepBrandColor }}change-header-color{{ end }}">
-    {{ partial "header" . }}
-
-    <!-- Main -->
-    <div class="contain">
-      <!-- Enable JavaScript banner -->
-      {{ partial "index/noscript" . }}
-
-      {{ partial "index/summary" . }}
-
-      <!-- Auto refresh - DISABLED -->
-      {{/* partial "index/autorefresh" . */}}
-
-      <!-- Component statuses stay disabled until issue affected values match configured systems. -->
-      {{/* partial "index/components" . */}}
-
-      {{ if .Site.Params.enableCustomHTML }}
-        {{ partial "custom/homepage-summary" . }}
-      {{ end }}
-      <!-- End main -->
+<body class="status-page status-homepage">
+  {{ partial "header" . }}
+  <main class="status-content">
+    {{ partial "index/noscript" . }}
+    <div class="page-intro">
+      <h1>{{ T "systemStatus" }}</h1>
+      <p>{{ T "systemStatusDescription" }}</p>
     </div>
-
-  <!-- Custom tabs -->
-  {{ partial "index/tabs" . }}
-
-  <div class="contain contain--more" id="incidents">
-    <h2 class="center">{{ T "activeInterventions" }}</h2>
-    <hr class="clean">
-    {{ if not $active }}
-      <p class="center">{{ T "noActiveInterventions" }}</p>
-    {{ else }}
-      {{ range sort $active "Date" "desc" }}
-        {{ .Render "small" }}
+    {{ partial "index/summary" . }}
+    {{ partial "index/tabs" . }}
+    <section id="incidents" aria-labelledby="incidents-heading">
+      <h2 id="incidents-heading">{{ T "activeInterventions" }}</h2>
+      {{ if $active }}
+        {{ range sort $active "Date" "desc" }}
+          {{ .Render "small" }}
+        {{ end }}
+      {{ else }}
+        <div class="empty-state">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>
+          <strong>{{ T "noActiveInterventions" }}</strong>
+        </div>
       {{ end }}
-    {{ end }}
-    <div class="padding"></div>
-  </div>
-
+    </section>
+  </main>
   {{ partial "js" . }}
   {{ partial "footer" . }}
-  </body>
+</body>
 </html>

@@ -3,6 +3,30 @@
 - id: activeInterventions
   translation: "Current interventions"
 - id: noActiveInterventions
-  translation: "There are no active interventions."
+  translation: "No active interventions"
 - id: noResolvedInterventions
   translation: "There are no resolved interventions in the history yet."
+- id: systemStatus
+  translation: "System status"
+- id: systemStatusDescription
+  translation: "Service interruptions and scheduled maintenance"
+- id: noInterventionsReported
+  translation: "No active interventions reported."
+- id: interventionReported
+  translation: "An intervention has been reported."
+- id: maintenanceAnnouncement
+  translation: "Maintenance announcement"
+- id: serviceDisruption
+  translation: "Service disruption"
+- id: serviceOutage
+  translation: "Service outage"
+- id: interventionNotice
+  translation: "Intervention reported"
+- id: activeStatus
+  translation: "Active"
+- id: scheduledStatus
+  translation: "Scheduled"
+- id: archivedStatus
+  translation: "Archived"
+- id: startsAt
+  translation: "Starts"
